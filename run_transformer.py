@@ -13,8 +13,8 @@ from src.transformer.model import TransformerClassifier
 from src.transformer.train import train_transformer
 from src.transformer.validate import validate
 
-NUM_FEATURES = 400
-NHEAD = 8
+NUM_FEATURES = 300
+NHEAD = 6
 EPOCHS = 10
 BATCH_SIZE = 16
 SEED = 42
@@ -65,7 +65,10 @@ def main():
     test_dataset = TokenDataset(X_test, y_test)
     test_loader = DataLoader(test_dataset, batch_size=BATCH_SIZE, collate_fn=collate_fn, shuffle=False)
 
-    # Visualize the class counts
+    # Print and visualize the class counts
+    print(f"Number of training sequences: {len(X_train)}")
+    print(f"Number of validation sequences: {len(X_val)}")
+    print(f"Number of testing sequences: {len(X_test)}")
     plot_class_counts(train_labels, "train class counts")
     plot_class_counts(test_labels, "test and validation class counts") 
 
@@ -97,6 +100,9 @@ def main():
         nhead=NHEAD
     ).to(device)
     transformer_model.load_state_dict(torch.load(model_dir / "transformer_best.pt", weights_only=True))
+
+    # Print the number of trainable model parameters
+    print("Number of parameters:", sum(param.numel() for param in transformer_model.parameters() if param.requires_grad))
 
     test_loss, test_acc, f1 = validate(transformer_model, test_loader, device, verbose=True)
     print(f"Testing results:    Loss: {test_loss:.3f}, Accuracy: {test_acc:.3f}, F1: {f1:.3f}")
