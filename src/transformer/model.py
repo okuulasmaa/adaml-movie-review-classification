@@ -90,7 +90,7 @@ class TransformerClassifier(nn.Transformer):
 
         self.input_emb = nn.Embedding(vocab_size, num_features)
         self.num_features = num_features
-        self.classifier = nn.Linear(num_features, num_classes)
+        self.decoder = nn.Linear(num_features, num_classes)
 
         self.cls_token = nn.Parameter(torch.randn(1, 1, num_features)) # Idea from Copilot
 
@@ -99,8 +99,8 @@ class TransformerClassifier(nn.Transformer):
     def init_weights(self):
         initrange = 0.1
         nn.init.uniform_(self.input_emb.weight, -initrange, initrange)
-        nn.init.zeros_(self.classifier.bias)
-        nn.init.uniform_(self.classifier.weight, -initrange, initrange)
+        nn.init.zeros_(self.decoder.bias)
+        nn.init.uniform_(self.decoder.weight, -initrange, initrange)
 
     def forward(self, src, mask):
         batch_size = src.shape[0]
@@ -114,5 +114,5 @@ class TransformerClassifier(nn.Transformer):
         src = torch.cat([cls_tokens, src], dim=1)
         src = self.pos_encoder(src)
         output = self.encoder(src, src_key_padding_mask=mask)
-        output = self.classifier(output[:, 0]) # Input only class tokens into the classifier.
+        output = self.decoder(output[:, 0]) # Input only class tokens into the decoder/classifier.
         return output
