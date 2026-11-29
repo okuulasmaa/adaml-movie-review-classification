@@ -29,7 +29,7 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-Available at: https://github.com/pytorch/examples/blob/main/word_language_model/model.py
+Available at: https://github.com/pytorch/examples/blob/c0b889d5f43150f288ecdd5dbd16c146d79e5bdf/word_language_model/model.py
 """
 
 import math
@@ -37,7 +37,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-# From https://github.com/pytorch/examples/blob/main/word_language_model/model.py without modifications
+
+# From https://github.com/pytorch/examples/blob/c0b889d5f43150f288ecdd5dbd16c146d79e5bdf/word_language_model/model.py without modifications
 class PositionalEncoding(nn.Module):
     r"""Inject some information about the relative or absolute position of the tokens in the sequence.
         The positional encodings have the same dimension as the embeddings, so that the two can be summed.
@@ -81,7 +82,7 @@ class PositionalEncoding(nn.Module):
         return self.dropout(x)
 
 
-# Adapted from https://github.com/pytorch/examples/blob/main/word_language_model/model.py
+# Adapted from https://github.com/pytorch/examples/blob/c0b889d5f43150f288ecdd5dbd16c146d79e5bdf/word_language_model/model.py
 class TransformerClassifier(nn.Transformer):
 
     def __init__(self, num_features=300, num_classes=2, vocab_size=1000, nhead=6, nhid=512, nlayers=4, dropout=0.1):
