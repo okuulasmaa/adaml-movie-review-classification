@@ -6,3 +6,4 @@ pyarrow
 nltk
 spacy
 torch
+pytorch-transformers
