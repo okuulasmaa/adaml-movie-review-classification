@@ -102,6 +102,24 @@ class TransformerClassifier(nn.Transformer):
         nn.init.zeros_(self.decoder.bias)
         nn.init.uniform_(self.decoder.weight, -initrange, initrange)
 
+    def get_cls_representation(self, src, mask):
+        '''
+        Outputs the class token without the classifier.
+        For visualization purposes.
+        '''
+        batch_size = src.shape[0]
+        
+        # Concatenating the mask to fit the class tokens.
+        cls_mask = torch.zeros(batch_size, 1, dtype=torch.bool, device=src.device)
+        mask = torch.cat([cls_mask, mask], dim=1)
+
+        src = self.input_emb(src) * math.sqrt(self.num_features)
+        cls_tokens = self.cls_token.expand(batch_size, -1, -1)
+        src = torch.cat([cls_tokens, src], dim=1)
+        src = self.pos_encoder(src)
+        output = self.encoder(src, src_key_padding_mask=mask)
+        return output[:, 0]
+
     def forward(self, src, mask):
         batch_size = src.shape[0]
 

@@ -5,23 +5,26 @@ import matplotlib.pyplot as plt
 from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
 
 
-def visualize_features(X, y, title=""):
+def visualize_features(X, y, title="", show_legend=True):
 
-    umap = UMAP(n_neighbors=15, n_components=2)
+    umap = UMAP(n_neighbors=30, n_components=2, metric="cosine")
     X_umap = umap.fit_transform(X)
 
     fig = plt.figure()
     ax = fig.add_subplot(111)
 
-    scatter = ax.scatter(X_umap[:, 0], X_umap[:, 1], s=1, c=y)
+    scatter = ax.scatter(X_umap[:, 0], X_umap[:, 1], s=10, c=y, cmap="nipy_spectral")
 
     ax.set_xlabel("UMAP 1")
     ax.set_ylabel("UMAP 2")
 
     fig.suptitle(title)
-    fig.legend(*scatter.legend_elements(), loc="outside center right")
+    if show_legend:
+        fig.legend(*scatter.legend_elements(), loc="outside center right")
+        fig.subplots_adjust(right=0.80)
+    else:
+        plt.colorbar(scatter)
     fig.tight_layout()
-    fig.subplots_adjust(right=0.85)
     path = Path("figs/"+title+".pdf")
     path.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(path)
