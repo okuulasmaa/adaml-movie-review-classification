@@ -1,0 +1,7 @@
+## Project work feedback
+
+The datasets used in the project were interesting and well chosen. The three intermediate submissions did not feel unified. Each one felt quite detached from the others, so the project did not progress as a continuous whole. It was left unclear what was the end goal and purpose of this project. It would help if the submissions built clearly on one another, for example so that each phase uses and extends the results of the previous one, or if the connection between them were explained at the start.
+
+It would also have been helpful to know in advance how the points were divided between the different tasks in each of the submissions. Knowing the grading breakdown from the beginning would have made it easier to plan the workload and prioritize the right things in each phase.
+
+At the start of the course we were told that each of the two periods would have its own project worth a maximum of 30 points: 30 points for an advanced project and 20 points for a basic project. This was true in the first period, but not in the second. In the second period there was no choice between advanced and basic level. The project was the same for everyone, with a maximum of only 20 points, which differed from what had been communicated at the beginning of the course. In the future, the point structure should either stay consistent across both periods, or any changes should be communicated clearly and early.
